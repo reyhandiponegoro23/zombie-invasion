@@ -1235,13 +1235,13 @@ function superFxTick2(S,P,R,dt){
   if(S.t<T0){for(let k=0;k<3;k++){const a=R()*6.283,d=1.5+R()*2;emitP(P.x+Math.cos(a)*d,.3+R()*.8,P.z+Math.sin(a)*d,0,5+R()*4,0,.6,.14+R()*.1,'#ff6bd5',0)}}
   else if(S.n<1){S.n=1;S.q=[];G.shake=Math.max(G.shake,1);P.swing=.3;P.combo=1;screenFlash();pushFx(P.x,P.z,5,'#ff6bd5');
    const tz=nearestZ(P,90);if(tz)S.ang=Math.atan2(tz.x-P.x,tz.z-P.z);
-   let cx=P.x,cz=P.z,tc=S.t,n=0;const rest=alive().slice();
-   while(rest.length){let bi=0,bd=1e9;for(let k=0;k<rest.length;k++){const d=Math.hypot(rest[k].x-cx,rest[k].z-cz);if(d<bd){bd=d;bi=k}}
-    const z=rest.splice(bi,1)[0],a=Math.atan2(z.x-cx,z.z-cz);
-    if(n<24){pushPrj(cx+Math.sin(a)*.5,1.6,cz+Math.cos(a)*.5,a,Math.max(1,bd-.4),'arrowG',95,tc-S.t);for(let k=0;k<=8;k++)emitP(cx+(z.x-cx)*k/8,1.6,cz+(z.z-cz)*k/8,0,0,0,.9,.3,k%2?'#ff6bd5':'#ffffff',0)}
-    tc+=bd/95+.03;S.q.push({z,t:tc});cx=z.x;cz=z.z;n++}
-   S.life=Math.max(S.life,tc-S.t+S.t+.5)}
-  if(S.q){for(let i=S.q.length-1;i>=0;i--){const e=S.q[i];if(S.t>=e.t){S.q.splice(i,1);const z=e.z;if(z.active&&!z.dead){burst(z.x,1.2,z.z,14,['#ff6bd5','#ffffff','#ffd2f2'],5,4,.25,.5,2);pushFx(z.x,z.z,2.2,'#ff6bd5');hitZombie(z,z.maxHp*(z.type==='boss'?.25:.5),6,P.x,P.z,.6,2)}}}}
+   S.hit=new Set();S.A={x:P.x,z:P.z};S.hd={x:P.x,z:P.z};S.tg=null;S.legN=0;S.cnt=alive().length;S.life=S.t+9}
+  if(S.n===1&&!S.fin){
+   if(!S.tg){let bz=null,bd=1e9;for(const z of alive())if(!S.hit.has(z)){const d=Math.hypot(z.x-S.A.x,z.z-S.A.z);if(d<bd){bd=d;bz=z}}
+    if(!bz){S.fin=1;S.life=S.t+.5}else{S.tg=bz;S.d=Math.max(.5,bd);S.lt=Math.min(.22,Math.max(.1,S.d/60))*(S.cnt>14?.6:1);S.u=0;S.sg=(S.legN++%2)?1:-1}}
+   else{S.u+=dt/S.lt;const u=Math.min(1,S.u),z=S.tg,ex=z.x-S.A.x,ez=z.z-S.A.z,L=Math.hypot(ex,ez)||1,bend=Math.sin(Math.PI*u)*S.sg*Math.min(5,S.d*.35),hx=S.A.x+ex*u-ez/L*bend,hz=S.A.z+ez*u+ex/L*bend,hy=1.6+Math.sin(Math.PI*u)*1.4,ha=Math.atan2(hx-S.hd.x,hz-S.hd.z);
+    pushPrj(hx,hy,hz,ha,.9,'arrowG',15);for(let k=0;k<4;k++)emitP(hx+(R()-.5)*.3,hy+(R()-.5)*.3,hz+(R()-.5)*.3,0,0,0,.55,.32,k%2?'#ff6bd5':'#ffffff',0);S.hd.x=hx;S.hd.z=hz;
+    if(S.u>=1){S.hit.add(z);S.A={x:z.x,z:z.z};S.tg=null;if(z.active&&!z.dead){burst(z.x,1.2,z.z,14,['#ff6bd5','#ffffff','#ffd2f2'],5,4,.25,.5,2);pushFx(z.x,z.z,2.2,'#ff6bd5');G.shake=Math.max(G.shake,.3);hitZombie(z,z.maxHp*(z.type==='boss'?.25:.5),6,P.x,P.z,.6,2)}}}}
  }
  if(S.t>S.life)G.sfx=null;
 }
