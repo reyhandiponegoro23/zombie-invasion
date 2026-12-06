@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zombie Invasion — Neon Voxel City</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zombie Invasion">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hud">
+  <button id="act" style="display:none"></button><div id="lobToast" style="display:none"></div>
+  <div class="top">
+    <div class="bars"><div class="bar" id="hp"><i></i><span></span></div><div class="bar" id="sp"><i></i><span></span></div></div>
+    <div class="room"><span id="rm"></span><small id="rs"></small><small id="loadoutHud">Vanguard · Pedang</small></div>
+    <button id="pb">II</button>
+  </div>
+  <div id="toast"></div>
+  <div class="bar" id="bb"><i></i><span>BOS</span></div>
+  <div id="zm"><button id="zi">+</button><button id="zo">−</button></div><button id="sl" aria-pressed="false">SHIFT LOCK: OFF</button>
+  <div id="cds"><div class="cd" id="cdD"><b>Q</b>Dash<u></u><em></em></div><div class="cd" id="cdS"><b>R</b>Special<u></u><em></em></div></div>
+  <div id="joy"><div id="knob"></div></div>
+  <div id="tb">
+    <button class="tb" id="bA" style="right:0;bottom:0;width:96px;height:96px;background:var(--r);font-size:18px">Tebas</button>
+    <button class="tb" id="bD" style="right:106px;bottom:0;width:66px;height:66px;background:var(--b)">Dash</button>
+    <button class="tb" id="bS" style="right:100px;bottom:76px;width:66px;height:66px;background:#ff9f1c">Special</button>
+    <button class="tb" id="bU" style="right:14px;bottom:106px;width:66px;height:66px;background:var(--y);color:var(--ink);text-shadow:none">Super</button>
+  </div>
+</div>
+<div id="rotate">↻ Putar HP ke mode landscape agar lebih nyaman <button onclick="this.parentNode.remove()">✕</button></div>
+<div id="vig"></div>
+<div id="awk"><div class="awk-dim"></div><div class="awk-tint"></div><div class="awk-rays"></div><div class="awk-bar t"></div><div class="awk-bar b"></div><div class="awk-band"><span class="awk-sub">A W A K E N I N G</span><b id="awkName"></b></div></div>
+<div id="awkFlash"></div>
+<div id="cut"><div class="cut-bar t"></div><div class="cut-bar b"></div><div class="cut-cap" id="cutCap"></div><button id="cutSkip">Lewati ▶</button></div>
+<div id="cutFade"></div>
+<div id="cutTitle"><small>LEVEL BARU TERBUKA</small><b>Pulau Terdampar</b><span></span></div>
+<div class="panel" id="menu"><div class="card">
+  <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button class="sm" id="langMenu" data-lang></button><button class="sm" id="accChip"></button></div>
+  <div class="lobby-kicker"><img class="logo-mini" src="icon-192.png" alt="" width="34" height="34">ARENA SURVIVAL</div>
+  <h1>ZOMBIE<span>INVASION</span></h1>
+  <div class="weapon-picker" aria-label="Pilih senjata">
+    <button class="weapon-arrow" id="weaponPrev" aria-label="Senjata sebelumnya">‹</button>
+    <div class="weapon-stage" id="weaponStage">
+      <div class="weapon-art" id="weaponArt"></div>
+      <div class="weapon-info"><small>PILIH SENJATA</small><strong id="weaponName">Pedang</strong><p id="weaponDesc">Senjata seimbang untuk memulai pertarungan.</p></div>
+    </div>
+    <button class="weapon-arrow" id="weaponNext" aria-label="Senjata berikutnya">›</button>
+  </div>
+  <div class="weapon-dots" id="weaponDots"><i class="active"></i><i></i><i></i><i></i></div>
+  <button class="big" id="go">MASUK KE LOBI&nbsp; →</button>
+  <button class="big alt" id="installBtn" style="display:none">📲 Instal Game</button>
+  <p class="hint" id="installMsg" style="display:none"></p>
+  <p class="hint">20–30 zombie tiap wave · Zombie lebih kuat · Musuh baru setiap 10 wave · Perempatan kota besar · Jeda 7 detik · WASD bergerak · Shift = Shift Lock · Klik kanan putar kamera · Klik kiri menyerang · Q dash · R special · E super</p>
+</div></div>
+<div class="panel" id="accP" style="display:none"><button class="pclose" id="accX" aria-label="Tutup">✕</button><div class="card">
+ <h1 id="accTitle">Akun</h1>
+ <div id="accIn">
+  <div class="seg" id="accTabs"><button class="on" data-t="login">Masuk</button><button data-t="new">Buat Akun</button></div>
+  <div><div class="sec">Nama pengguna</div><input class="ain" id="accName" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="3–16 huruf, angka, atau _"></div>
+  <div><div class="sec">Kata sandi</div><input class="ain" id="accPw" type="password" maxlength="40" autocomplete="current-password" placeholder="minimal 4 karakter"></div>
+  <label class="achk" id="accMoveWrap"><input type="checkbox" id="accMove" checked><span>Pindahkan progres tamu (koin, pedang, level) ke akun baru ini</span></label>
+  <div class="amsg" id="accMsg"></div>
+  <button class="big" id="accGo">Masuk</button>
+  <button class="big alt" id="accGuest">Main sebagai tamu</button>
+  <p class="hint">Tanpa email. Akun tersimpan di perangkat ini. Pindah perangkat atau cadangan? Pakai Kode Simpan setelah masuk.</p>
+ </div>
+ <div id="accOut">
+  <p style="margin:0;font-size:18px">Masuk sebagai <b id="accWho"></b></p>
+  <button class="big" id="accCopy">Salin Kode Simpan</button>
+  <textarea class="ain" id="accCode" rows="3" placeholder="Tempel Kode Simpan di sini lalu tekan Impor"></textarea>
+  <button class="big alt" id="accImport">Impor Kode</button>
+  <div class="amsg" id="accMsg2"></div>
+  <button class="big alt" id="accOutBtn">Keluar / Ganti Akun</button>
+ </div>
+</div></div>
+<div class="panel" id="pause" style="display:none"><div class="card"><h1>Jeda</h1>
+  <button class="big" id="resume">Lanjut</button><button class="big alt" id="sndPause"></button><button class="big alt" id="gfxPause"></button><button class="big alt" id="vibPause"></button><button class="big alt" id="langPause" data-lang></button><button class="big alt" id="tomenu">Kembali ke Lobi</button></div></div>
+<div class="panel" id="upg" style="display:none"><div class="card"><h1>Bos kalah! Pilih peningkatan</h1><div id="uc"></div></div></div>
+<div class="panel" id="lobbyP" style="display:none"><div class="hub">
+  <div class="hub-top"><div class="hub-title">ZOMBIE<span>INVASION</span></div><div class="hub-side"><div class="hub-coin">🪙 <b id="hubCoin">0</b></div><button class="sm" id="sndHub"></button><button class="sm" id="langHub" data-lang></button><button class="sm" id="accHub"></button></div></div>
+  <div class="hub-main">
+   <div class="hub-loadout"><div class="hub-art" id="hubArt"></div><div class="hub-info"><small>SENJATA</small><strong id="hubW"></strong><small>SUPER (E)</small><span id="hubS"></span><small>ABILITY (R)</small><span id="hubA"></span></div></div>
+   <div class="hub-btns">
+    <button class="hub-btn go" id="hubArena">▶ PILIH ARENA<small id="hubCfg"></small></button>
+    <button class="hub-btn" id="hubSword">🗡 WEAPON STORE<small>Beli & pakai senjata · tiap senjata punya super berbeda</small></button>
+    <button class="hub-btn ab" id="hubAbility">✨ TOKO ABILITY<small>Beli special skill untuk tombol R</small></button>
+    <button class="hub-btn ac" id="hubAch">🏅 PENCAPAIAN<small>Lihat koleksi pencapaian dan hadiah koin</small></button>
+   </div>
+  </div>
+  <div class="hub-foot" id="hubFoot"></div>
+</div></div>
+<div class="panel" id="achP" style="display:none"><button class="pclose" id="achX" aria-label="Tutup pencapaian">✕</button><div class="card"><h1>Pencapaian</h1><p class="hint">Selesaikan tantangan, dapat koin! Progres tersimpan otomatis.</p><div class="ach-top" id="achTop"></div><div class="ach-list" id="achList"></div></div></div>
+<div id="achPop"></div>
+<div class="panel" id="shopP" style="display:none"><button class="pclose" id="shopX" aria-label="Tutup Weapon Store">✕</button><div class="card"><h1>Weapon Store</h1><p class="hint">Koin kamu: <b>🪙 <span id="coinN">0</span></b> · koin didapat dari tiap run</p><div class="redeem"><input id="codeIn" class="ain" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Masukkan kode hadiah"><button class="sm" id="codeGo">Tukar</button></div><p class="hint" id="codeMsg"></p><div id="shopList"></div><button class="big alt" id="shopClose">Tutup</button></div></div>
+<div class="panel" id="abilityP" style="display:none"><button class="pclose" id="abilityX" aria-label="Tutup toko ability">✕</button><div class="card"><h1>Toko Ability</h1><p class="hint">Koin kamu: <b>🪙 <span id="coinN2">0</span></b> · Special skill (tombol R) dibeli di sini lalu dipasang. Tidak berubah acak lagi setelah bos.</p><div id="abList"></div><button class="big alt" id="abilityClose">Tutup</button></div></div>
+<div class="panel" id="missionP" style="display:none"><button class="pclose" id="missionX" aria-label="Tutup papan misi">✕</button><div class="card"><h1>Papan Misi</h1><div class="sec">Cara Main</div><div class="seg" id="netSeg"></div><div class="sec">Mode</div><div class="seg" id="modeSeg"></div><div id="lvlWrap"><div class="sec">Level</div><div class="seg" id="lvlSeg"></div></div><div class="sec">Kesulitan</div><div class="seg" id="diffSeg"></div><p id="missionSum" class="hint"></p><button class="big" id="missionClose">Mulai Arena ▶</button></div></div>
+<div class="panel" id="netP" style="display:none"><div class="card">
+ <h1>Co-op Online</h1><p class="hint">BETA · 1–5 pemain · pilih Infinity atau Level · butuh internet</p>
+ <input id="netName" class="ain" maxlength="12" autocomplete="off" placeholder="Nama kamu">
+ <div id="netIdle"><button class="big" id="netHost">Buat Room</button><div class="redeem"><input id="netCode" class="ain" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kode room"><button class="sm" id="netJoin">Gabung</button></div></div>
+ <div id="netRoom" style="display:none"><div class="netcode">KODE ROOM<b id="netCodeShow"></b></div><ul class="res" id="netList"></ul>
+  <div id="netHostCtl"><select id="netMode"></select><select id="netDiff"></select><button class="big" id="netStart">Mulai Main</button></div>
+  <p class="hint" id="netWait"></p></div>
+ <p class="hint" id="netMsg"></p><button class="big alt" id="netClose">Tutup</button>
+</div></div>
+<div id="netHud" style="display:none"></div>
+<div class="panel" id="end" style="display:none"><div class="card"><h1 id="et"></h1><ul class="res" id="er"></ul><button class="big" id="again">Main Lagi</button><button class="big alt" id="toLobby">Kembali ke Lobi</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/01-data.js"></script>
+<script src="js/02-dunia3d.js"></script>
+<script src="js/03-level.js"></script>
+<script src="js/04-gameplay.js"></script>
+<script src="js/05-online.js"></script>
+<script src="js/06-ui.js"></script>
+<script src="js/07-fitur.js"></script>
+<script src="js/08-bahasa.js"></script>
+<script src="js/09-main.js"></script>
+</body>
+</html>
