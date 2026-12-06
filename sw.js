@@ -1,8 +1,9 @@
 // Service worker: cache aplikasi + Three.js supaya bisa dimainkan offline setelah dibuka sekali.
-// v3: halaman (index.html) kini network-first, jadi update game langsung terlihat; cache hanya dipakai saat offline.
-const CACHE = 'zombie-invasion-v12';
+// v4: halaman, style.css, dan file js/*.js kini network-first, jadi update game langsung terlihat; cache hanya dipakai saat offline.
+const CACHE = 'zombie-invasion-v13';
 const THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-const LOCAL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const JS = ['01-data', '02-dunia3d', '03-level', '04-gameplay', '05-online', '06-ui', '07-fitur', '08-bahasa', '09-main'].map(n => './js/' + n + '.js');
+const LOCAL = ['./', './index.html', './style.css', ...JS, './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
@@ -28,6 +29,19 @@ self.addEventListener('fetch', e => {
         return res;
       } catch (err) {
         return (await caches.match('./index.html')) || (await caches.match('./'));
+      }
+    }
+    // Kode game (style.css & js/*.js, satu asal): juga network-first supaya selalu versi terbaru.
+    const u = new URL(e.request.url);
+    if (u.origin === self.location.origin && (u.pathname.endsWith('.js') || u.pathname.endsWith('.css')) && !u.pathname.endsWith('/sw.js')) {
+      try {
+        const res = await fetch(e.request, { cache: 'no-store' });
+        if (res && res.ok) (await caches.open(CACHE)).put(e.request, res.clone());
+        return res;
+      } catch (err) {
+        const hit = await caches.match(e.request, { ignoreSearch: true });
+        if (hit) return hit;
+        throw err;
       }
     }
     // File lain (ikon, Three.js, manifest): cache dulu karena jarang berubah.
